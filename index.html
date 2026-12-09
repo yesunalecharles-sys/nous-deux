@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nous deux">
+<title>Nous deux, le jeu</title>
+<meta name="claude:search" content="Jeu pour couple sur un seul téléphone qu'on se passe : un quiz pour deviner les réponses de l'autre ou se faire des confidences, et une roue des défis tendres, drôles, romantiques et coquins, avec un minuteur pour chaque défi. Les scores des deux joueurs sont comptés. Fond lie-de-vin, cartes rose pâle et roue colorée, dans l'esprit d'un jeu de cartes à deux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, intime : tendre, joueur, un peu canaille
+   IDEA une boîte de jeu de cartes pour deux, posée sur une nappe lie-de-vin
+   PICTURE la carte question en grand, ou la roue des défis qui tourne
+   COLOUR fond vin #2a0a18, cartes rose pâle, quatre couleurs d'humeur, or pour les scores
+   TYPE DM Serif Display pour les titres + Nunito pour le texte
+   LAYOUT une colonne centrée de 600px : scores, onglets, carte, boutons ; identique sur téléphone */
+:root{color-scheme:dark;--bg:#2a0a18;--bg2:#3d1024;--line:#5c1f3a;--ink:#fff1f3;--mute:#e8b9c6;--card:#fff1f3;--cink:#2a0a18;--gold:#f6c86b;--tendre:#ffb3c1;--drole:#ffd166;--romantique:#ff5a7a;--coquin:#c2188f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--bg)}
+body{background:radial-gradient(circle at 50% -10%,#5a1533 0,transparent 60%) no-repeat,var(--bg)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:600px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px;min-height:100%}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:400 clamp(30px,7vw,40px)/1.05 "DM Serif Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);display:grid;place-items:center}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pl{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:border-color .2s,background .2s}
+.pl.on{border-color:var(--gold);background:#4a1430}
+.pl b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl span{font:400 28px/1 "DM Serif Display",serif;color:var(--gold)}
+.pl small{display:block;color:var(--mute);font-size:13px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.tabs button{border:0;border-radius:999px;min-height:44px;background:none;color:var(--mute);font-weight:800}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--cink)}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:600}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=false]{opacity:.45}
+.chip[aria-pressed=false] i{background:none;border:2px solid var(--c)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1px solid var(--line);background:none;color:var(--mute);border-radius:12px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--bg2)}
+.card{position:relative;background:var(--card);color:var(--cink);border-radius:24px;padding:22px 22px 24px;min-height:300px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 0 -4px #1a0510,0 0 0 1px #00000010;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--c)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:#7a2a4a}
+.tag i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.who{font-size:15px;color:#6b3a50}
+.who b{color:var(--cink)}
+.q{font:400 clamp(26px,6.4vw,34px)/1.15 "DM Serif Display",Georgia,serif;margin:auto 0;text-wrap:balance}
+.heart{position:absolute;right:-18px;bottom:-22px;width:120px;opacity:.12;fill:var(--c);pointer-events:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{flex:1 1 140px;min-height:52px;border-radius:16px;border:0;background:var(--romantique);color:#fff;font-weight:800;padding:0 16px}
+.btn.alt{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.gold{background:var(--gold);color:var(--cink)}
+.btn:active{transform:translateY(1px)}
+.wheelbox{position:relative;width:min(100%,380px);aspect-ratio:1;margin:4px auto 0}
+.wheelbox svg.w{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.75,.1,1)}
+.wheelbox .pin{position:absolute;left:50%;top:-6px;width:34px;transform:translateX(-50%);filter:drop-shadow(0 3px 2px #0006)}
+.hub{position:absolute;inset:36%;border-radius:50%;border:0;background:var(--card);color:var(--cink);font:400 22px/1.05 "DM Serif Display",serif;box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--gold)}
+.hub:disabled{cursor:default;opacity:.85}
+.note{color:var(--mute);font-size:13px;text-align:center;margin:0}
+.hide{display:none!important}
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--cink);padding:22px;width:min(92vw,420px)}
+dialog::backdrop{background:#120208cc}
+dialog h2{font:400 28px/1.1 "DM Serif Display",serif;margin:0 0 14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid #c98aa0;background:#fff;color:var(--cink)}
+dialog .acts{margin-top:18px}
+dialog .btn.alt{color:var(--cink);border-color:#c98aa0}
+.timer{display:flex;align-items:center;gap:16px;border-top:1px solid #e9c3cf;padding-top:14px}
+.dial{position:relative;width:96px;height:96px;flex:none}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:8}
+.dial .track{stroke:#f3d4dd}
+.dial .arc{stroke:var(--c);stroke-linecap:round;stroke-dasharray:276.46;transition:stroke-dashoffset .2s linear}
+.dial span{position:absolute;inset:0;display:grid;place-items:center;font:400 26px/1 "DM Serif Display",serif;font-variant-numeric:tabular-nums}
+.tctl{flex:1;display:flex;flex-direction:column;gap:8px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{flex:1 1 0;min-height:40px;border-radius:10px;border:1px solid #d9a5b6;background:none;color:var(--cink);font-weight:700;font-size:14px;white-space:nowrap;padding:0 6px}
+.presets button[aria-pressed=true]{background:var(--cink);color:var(--card);border-color:var(--cink)}
+.trow{display:flex;gap:8px}
+.trow .btn{flex:1 1 0;min-height:44px;font-size:15px;padding:0 10px}
+.card .btn.alt{color:var(--cink);border-color:#d9a5b6}
+.tdone{margin:0;font-weight:800;color:#a0144f;min-height:0}
+.tdone:empty{display:none}
+.card.ding{animation:ding .5s ease 3}
+@keyframes ding{50%{box-shadow:0 0 0 6px var(--gold),0 10px 0 -4px #1a0510}}
+@media(max-width:380px){.timer{flex-direction:column;align-items:stretch}.dial{align-self:center}}
+@media(prefers-reduced-motion:reduce){.wheelbox svg.w{transition:none}.card.ding{animation:none;box-shadow:0 0 0 6px var(--gold)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Nous deux</h1>
+    <button class="icon" id="openSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </header>
+
+  <div class="score" id="score"></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tQuiz" aria-selected="true">Quiz</button>
+    <button role="tab" id="tWheel" aria-selected="false">Roue des défis</button>
+  </div>
+
+  <div class="moods" id="moods" aria-label="Ambiances"></div>
+
+  <section id="quiz">
+    <div class="seg" style="margin-bottom:12px">
+      <button id="mGuess" aria-pressed="true">Devine ma réponse</button>
+      <button id="mTalk" aria-pressed="false">Confidences</button>
+    </div>
+    <article class="card" id="qcard">
+      <div class="tag" id="qtag"></div>
+      <div class="who" id="qwho"></div>
+      <p class="q" id="qtext"></p>
+      <svg class="heart" viewBox="0 0 32 29"><path d="M16 29 2.7 15.6A8.3 8.3 0 0 1 16 4.4a8.3 8.3 0 0 1 13.3 11.2z"/></svg>
+    </article>
+    <div class="acts" id="qacts" style="margin-top:14px"></div>
+  </section>
+
+  <section id="wheel" class="hide">
+    <div class="wheelbox">
+      <svg class="w" id="wsvg" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <svg class="pin" viewBox="0 0 34 40"><path d="M17 40 3 14A14 14 0 1 1 31 14z" fill="#f6c86b"/><circle cx="17" cy="14" r="5" fill="#2a0a18"/></svg>
+      <button class="hub" id="spin">Tourner</button>
+    </div>
+    <p class="note" id="wwho"></p>
+    <article class="card hide" id="dcard" style="margin-top:12px;min-height:200px">
+      <div class="tag" id="dtag"></div>
+      <p class="q" id="dtext"></p>
+      <div class="timer">
+        <div class="dial">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="track"/><circle cx="50" cy="50" r="44" class="arc" id="tarc"/></svg>
+          <span id="tnum" role="timer" aria-live="off">1:00</span>
+        </div>
+        <div class="tctl">
+          <div class="presets" id="tpre">
+            <button data-s="10">10 s</button><button data-s="30">30 s</button><button data-s="60">1 min</button><button data-s="120">2 min</button>
+          </div>
+          <div class="trow">
+            <button class="btn" id="tGo">Lancer</button>
+            <button class="btn alt" id="tReset" aria-label="Recommencer le minuteur">Recommencer</button>
+          </div>
+        </div>
+      </div>
+      <p class="tdone" id="tdone" aria-live="polite"></p>
+    </article>
+    <div class="acts hide" id="dacts" style="margin-top:14px">
+      <button class="btn gold" id="dOk">Défi relevé, +2</button>
+      <button class="btn alt" id="dJoker">Joker</button>
+    </div>
+  </section>
+
+  <p class="note" id="sample">Prénoms d'exemple : changez-les dans les réglages, en haut à droite.</p>
+</div>
+
+<dialog id="set">
+  <h2>Réglages</h2>
+  <form id="setForm">
+    <label for="n0">Premier joueur</label>
+    <input type="text" id="n0" maxlength="20" autocomplete="off">
+    <label for="n1">Second joueur</label>
+    <input type="text" id="n1" maxlength="20" autocomplete="off">
+    <div class="acts">
+      <button class="btn" type="submit">Enregistrer</button>
+      <button class="btn alt" type="button" id="reset">Remettre les scores à zéro</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+const MOODS={tendre:"Tendre",drole:"Drôle",romantique:"Romantique",coquin:"Coquin"};
+const GUESS={
+tendre:["Quel geste de ta part me fait fondre à chaque fois ?","Quel est mon plus beau souvenir avec toi ?","Qu'est-ce qui me réconforte le mieux quand ma journée a été difficile ?","Quel surnom je préfère que tu me donnes ?","Qu'est-ce que j'ai remarqué en premier chez toi ?","Quel petit plaisir simple suffit à illuminer ma journée ?","Quelle chanson me fait penser à toi ?","Quand est-ce que je me sens le plus en sécurité avec toi ?"],
+drole:["Quelle est ma manie la plus bizarre ?","Si j'étais un plat, je serais lequel ?","Quel est mon pire talent caché ?","Quelle phrase je répète tout le temps sans m'en rendre compte ?","Quel acteur jouerait mon rôle dans le film de notre couple ?","Quel est l'achat le plus inutile que j'ai fait ?","Si je devenais un animal pour une journée, lequel je choisirais ?","Quelle habitude chez toi m'agace… mais me fait craquer quand même ?"],
+romantique:["Où est-ce que je rêve de partir en voyage avec toi ?","Quel a été pour moi notre meilleur rendez-vous ?","À quel moment ai-je su que je tenais vraiment à toi ?","Quelle surprise me ferait le plus plaisir ?","Quel moment de notre histoire j'aimerais revivre ?","Comment je décrirais une soirée parfaite à deux ?","Quel mot résume le mieux notre couple pour moi ?","Quelle phrase j'aimerais t'entendre dire plus souvent ?"],
+coquin:["Quelle partie de ton corps je préfère ?","Quelle tenue je préfère te voir porter ?","Où est mon endroit préféré pour recevoir un baiser ?","À quel moment de la journée je préfère un câlin… prolongé ?","Quel compliment me fait le plus d'effet ?","Quel regard de ta part me fait complètement craquer ?","Qu'est-ce qui me met le plus vite dans l'ambiance ?","Quelle est ma pièce préférée de la maison pour un moment à deux ?"]};
+const TALK={
+tendre:["Qu'est-ce que l'autre fait pour toi et que tu n'as jamais pensé à remercier ?","Quand t'es-tu senti le plus aimé par l'autre ?","Quelle petite peur aimerais-tu confier à l'autre ce soir ?","Qu'est-ce qui te manque le plus quand vous êtes loin l'un de l'autre ?","Quelle qualité de l'autre aimerais-tu avoir ?","Comment aimes-tu être consolé quand ça ne va pas ?"],
+drole:["Quelle était ta première impression, complètement fausse, sur l'autre ?","Raconte ton moment le plus gênant devant l'autre.","Quel secret ridicule n'as-tu encore jamais avoué ?","Si vous braquiez une banque ensemble, qui ferait quoi ?","Quelle règle absurde voudrais-tu instaurer à la maison ?","Si votre couple avait une mascotte, ce serait quoi ?"],
+romantique:["Dans ton rêve, à quoi ressemble votre vie dans dix ans ?","Quel est le plus beau compliment que l'autre t'ait fait ?","Raconte le moment où tu as compris que c'était sérieux.","Quelle tradition aimerais-tu créer pour votre couple ?","Quelle chanson raconterait le mieux votre histoire ?","Quel rêve aimerais-tu réaliser à deux ?"],
+coquin:["Quel souvenir intime te fait encore sourire ?","Qu'aimerais-tu essayer à deux, sans jamais avoir osé le dire ?","Qu'est-ce qui, chez l'autre, te fait de l'effet à son insu ?","Décris ton rendez-vous idéal… jusqu'au bout de la nuit.","Quel est ton baiser préféré, et pourquoi ?","Qu'est-ce qui te met le plus en confiance pour un moment intime ?"]};
+const DARE={
+tendre:["Fais un massage des mains de deux minutes à {B}.","Regardez-vous dans les yeux pendant une minute, sans parler.","Dis trois choses que tu admires chez {B}.","Fais un câlin de trente secondes à {B}, sans lâcher.","Écris un mot doux et cache-le pour que {B} le trouve demain.","Prépare une boisson pour {B} et sers-la avec un compliment."],
+drole:["Déclare ton amour à {B} avec l'accent de ton choix.","Dessine le portrait de {B} en trente secondes, les yeux fermés.","Imite {B} un lundi matin au réveil.","Chante un refrain d'amour en y glissant le prénom de {B}.","Dansez un slow de trente secondes sans musique : c'est toi qui fredonnes.","Invente un nouveau surnom pour {B} et utilise-le jusqu'à la fin du jeu."],
+romantique:["Raconte votre rencontre à {B} comme un conte de fées.","Propose une date et un lieu pour votre prochain rendez-vous : c'est noté.","Donne un baiser sur le front de {B}, puis sur sa main.","Fais une déclaration d'amour à {B} en trois phrases.","Choisis une chanson et invite {B} à danser dessus.","Promets une petite attention à {B} pour cette semaine, et dis laquelle."],
+coquin:["Donne trois baisers à {B}, aux endroits qu'il ou elle choisit.","Murmure à l'oreille de {B} ce que tu préfères chez lui ou chez elle.","Retire un accessoire ou un vêtement de ton choix.","Offre à {B} un massage des épaules de deux minutes, tout en lenteur.","Décris en une phrase ce que tu aimerais faire après ce jeu.","Embrasse {B} pendant dix secondes, sans les mains.","Laisse {B} te bander les yeux et devine où tombe son baiser."]};
+
+const KEY="nousdeux-v1";
+let S={names:["Alex","Sam"],scores:[3,2],turn:0,tab:"quiz",mode:"guess",moods:{tendre:true,drole:true,romantique:true,coquin:true},rot:0,custom:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const A=()=>S.names[S.turn],B=()=>S.names[1-S.turn];
+const on=()=>Object.keys(MOODS).filter(k=>S.moods[k]);
+const decks={};
+const draw=(src,name,k)=>{const id=name+k;if(!decks[id]||!decks[id].length){decks[id]=src[k].slice().sort(()=>Math.random()-.5)}return decks[id].pop()};
+const fill=t=>t.replace(/\{B\}/g,B());
+let cur=null,spinning=false;
+
+function score(){
+  $("score").innerHTML=S.names.map((n,i)=>`<div class="pl${i===S.turn?" on":""}"><div><b>${esc(n)}</b><small>${i===S.turn?"à toi de jouer":"&nbsp;"}</small></div><span>${S.scores[i]}</span></div>`).join("");
+  $("sample").classList.toggle("hide",S.custom);
+}
+function moods(){
+  $("moods").innerHTML=Object.entries(MOODS).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.moods[k]}" style="--c:var(--${k})"><i></i>${v}</button>`).join("");
+}
+function newQ(){
+  const m=on(),k=m[Math.floor(Math.random()*m.length)];
+  cur={k,t:draw(S.mode==="guess"?GUESS:TALK,S.mode,k)};
+  showQ();
+}
+function showQ(){
+  const c=$("qcard");c.style.setProperty("--c",`var(--${cur.k})`);
+  $("qtag").innerHTML=`<i></i>${MOODS[cur.k]}`;
+  $("qtext").textContent=cur.t;
+  if(S.mode==="guess"){
+    $("qwho").innerHTML=`<b>${esc(A())}</b> répond en secret, <b>${esc(B())}</b> essaie de deviner.`;
+    $("qacts").innerHTML=`<button class="btn gold" id="qOk">${esc(B())} a deviné, +1</button><button class="btn alt" id="qNo">Raté</button><button class="btn alt" id="qSkip">Autre question</button>`;
+  }else{
+    $("qwho").innerHTML=`<b>${esc(A())}</b> commence, puis <b>${esc(B())}</b> répond à son tour.`;
+    $("qacts").innerHTML=`<button class="btn" id="qNext">Question suivante</button><button class="btn alt" id="qSkip">Autre question</button>`;
+  }
+}
+function next(){S.turn=1-S.turn;save();score();newQ()}
+
+function wheel(){
+  const m=on(),segs=[];while(segs.length<8)segs.push(...m);segs.length=8-(8%m.length);
+  const n=segs.length,a=360/n,R=96;
+  const pt=d=>{const r=(d-90)*Math.PI/180;return[(R*Math.cos(r)).toFixed(2),(R*Math.sin(r)).toFixed(2)]};
+  $("wsvg").innerHTML=`<circle r="99" fill="#f6c86b"/>`+segs.map((k,i)=>{
+    const[x1,y1]=pt(i*a),[x2,y2]=pt((i+1)*a),mid=i*a+a/2,dark=k==="coquin"||k==="romantique";
+    return`<path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="var(--${k})" stroke="#2a0a18" stroke-width="1.5"/><text transform="rotate(${mid}) translate(0 -64) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="800" font-family="Nunito,sans-serif" fill="${dark?"#fff":"#2a0a18"}">${MOODS[k]}</text>`}).join("")+[...Array(n)].map((_,i)=>{const[x,y]=pt(i*a);return`<circle cx="${(x*1.0)}" cy="${y}" r="2.4" fill="#fff8"/>`}).join("");
+  $("wsvg").dataset.segs=segs.join(",");
+  $("wsvg").style.transition="none";$("wsvg").style.transform=`rotate(${S.rot}deg)`;
+  $("wsvg").getBoundingClientRect();$("wsvg").style.transition="";
+  $("wwho").innerHTML=`C'est au tour de <b>${esc(A())}</b> de faire tourner la roue.`;
+}
+function spin(){
+  if(spinning)return;stopT();spinning=true;$("spin").disabled=true;
+  $("dcard").classList.add("hide");$("dacts").classList.add("hide");
+  const segs=$("wsvg").dataset.segs.split(","),n=segs.length,a=360/n,i=Math.floor(Math.random()*n);
+  const jitter=(Math.random()-.5)*a*.6,target=-(i*a+a/2+jitter);
+  const base=S.rot-(((S.rot%360)+360)%360);
+  S.rot=base+360*5+((target%360)+360)%360;
+  $("wsvg").style.transform=`rotate(${S.rot}deg)`;
+  const k=segs[i];
+  const done=()=>{spinning=false;$("spin").disabled=false;
+    cur={k,t:draw(DARE,"dare",k)};
+    $("dcard").style.setProperty("--c",`var(--${k})`);
+    $("dtag").innerHTML=`<i></i>Défi ${MOODS[k].toLowerCase()} pour ${esc(A())}`;
+    $("dtext").textContent=fill(cur.t);
+    setT(dur(cur.t));
+    $("dcard").classList.remove("hide");$("dacts").classList.remove("hide");save()};
+  setTimeout(done,matchMedia("(prefers-reduced-motion:reduce)").matches?50:4300);
+}
+const NUM={une:1,un:1,deux:2,trois:3,cinq:5,dix:10,quinze:15,vingt:20,trente:30,quarante:40};
+const dur=t=>{const m=t.match(/(\d+|une?|deux|trois|cinq|dix|quinze|vingt|trente|quarante)\s+(seconde|minute)s?/i);
+  if(!m)return 60;const n=+m[1]||NUM[m[1].toLowerCase()]||1;return/minute/i.test(m[2])?n*60:n};
+const C=276.46;
+let T={total:60,left:60,run:false,id:null,end:0},ac=null;
+const fmt=s=>{s=Math.ceil(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function renderT(){
+  $("tnum").textContent=fmt(T.left);
+  $("tarc").style.strokeDashoffset=(C*(1-T.left/T.total)).toFixed(2);
+  $("tGo").textContent=T.run?"Pause":T.left<=0?"Encore":T.left<T.total?"Reprendre":"Lancer";
+  for(const b of $("tpre").children)b.setAttribute("aria-pressed",+b.dataset.s===T.total);
+}
+function stopT(){clearInterval(T.id);T.id=null;T.run=false}
+function setT(s){stopT();T.total=T.left=s;$("tdone").textContent="";$("dcard").classList.remove("ding");renderT()}
+function beep(){
+  try{if(!ac)return;[0,.28,.56].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i===2?1046:784;o.type="sine";
+    g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.35,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.24);
+    o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.26)})}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200,100,400])}catch(e){}
+}
+function tick(){
+  T.left=Math.max(0,(T.end-Date.now())/1000);
+  if(T.left<=0){stopT();renderT();$("tdone").textContent="Temps écoulé !";const c=$("dcard");c.classList.remove("ding");void c.offsetWidth;c.classList.add("ding");beep();return}
+  renderT();
+}
+$("tGo").onclick=()=>{
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume().catch(()=>{})}catch(e){ac=null}
+  if(T.run){T.left=Math.max(0,(T.end-Date.now())/1000);stopT();renderT();return}
+  if(T.left<=0){T.left=T.total;$("tdone").textContent="";$("dcard").classList.remove("ding")}
+  T.end=Date.now()+T.left*1000;T.run=true;T.id=setInterval(tick,200);renderT();
+};
+$("tReset").onclick=()=>setT(T.total);
+$("tpre").onclick=e=>{const b=e.target.closest("button");if(b)setT(+b.dataset.s)};
+
+function tab(t){
+  if(t!==S.tab||t==="quiz")stopT();
+  S.tab=t;save();
+  $("tQuiz").setAttribute("aria-selected",t==="quiz");$("tWheel").setAttribute("aria-selected",t==="wheel");
+  $("quiz").classList.toggle("hide",t!=="quiz");$("wheel").classList.toggle("hide",t!=="wheel");
+  if(t==="wheel")wheel();
+}
+
+$("tQuiz").onclick=()=>tab("quiz");
+$("tWheel").onclick=()=>tab("wheel");
+$("moods").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;
+  if(S.moods[k]&&on().length===1)return;S.moods[k]=!S.moods[k];save();moods();
+  if(cur&&!S.moods[cur.k]&&S.tab==="quiz")newQ();if(S.tab==="wheel"&&!spinning)wheel()};
+$("mGuess").onclick=()=>{S.mode="guess";$("mGuess").setAttribute("aria-pressed",true);$("mTalk").setAttribute("aria-pressed",false);save();newQ()};
+$("mTalk").onclick=()=>{S.mode="talk";$("mTalk").setAttribute("aria-pressed",true);$("mGuess").setAttribute("aria-pressed",false);save();newQ()};
+$("qacts").onclick=e=>{const id=e.target.id;
+  if(id==="qOk"){S.scores[1-S.turn]++;next()}
+  else if(id==="qNo"||id==="qNext")next();
+  else if(id==="qSkip")newQ()};
+$("spin").onclick=spin;
+$("dOk").onclick=()=>{stopT();S.scores[S.turn]+=2;S.turn=1-S.turn;save();score();$("dcard").classList.add("hide");$("dacts").classList.add("hide");wheel()};
+$("dJoker").onclick=()=>{stopT();S.turn=1-S.turn;save();score();$("dcard").classList.add("hide");$("dacts").classList.add("hide");wheel()};
+$("openSet").onclick=()=>{$("n0").value=S.names[0];$("n1").value=S.names[1];$("set").showModal()};
+$("setForm").onsubmit=e=>{e.preventDefault();
+  S.names=[$("n0").value.trim()||"Joueur 1",$("n1").value.trim()||"Joueur 2"];S.custom=true;save();$("set").close();score();
+  if(S.tab==="quiz")showQ();else wheel()};
+$("reset").onclick=()=>{S.scores=[0,0];S.turn=0;save();score();$("set").close();if(S.tab==="quiz")newQ();else wheel()};
+$("set").addEventListener("click",e=>{if(e.target===$("set"))$("set").close()});
+
+function start(d){
+  if(d&&d.names)S={...S,...d};
+  $("mGuess").setAttribute("aria-pressed",S.mode==="guess");$("mTalk").setAttribute("aria-pressed",S.mode==="talk");
+  score();moods();newQ();tab(S.tab);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

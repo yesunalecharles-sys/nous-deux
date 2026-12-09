@@ -1,0 +1,17 @@
+{
+  "name": "Nous deux, le jeu",
+  "short_name": "Nous deux",
+  "description": "Quiz et roue des défis pour les couples : tendre, drôle, romantique et coquin.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a0a18",
+  "theme_color": "#2a0a18",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
