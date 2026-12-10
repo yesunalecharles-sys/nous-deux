@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nous deux">
 <title>Nous deux, le jeu</title>
-<meta name="claude:search" content="Jeu pour couple sur un seul téléphone qu'on se passe : un quiz pour deviner les réponses de l'autre ou se faire des confidences, et une roue des défis tendres, drôles, romantiques et coquins, avec un minuteur pour chaque défi. Les scores des deux joueurs sont comptés. Fond lie-de-vin, cartes rose pâle et roue colorée, dans l'esprit d'un jeu de cartes à deux.">
+<meta name="claude:search" content="Jeu pour couple, sur un seul téléphone qu'on se passe ou à distance sur deux téléphones reliés par un code : un quiz pour deviner les réponses de l'autre ou se faire des confidences, et une roue des défis tendres, drôles, romantiques et coquins, avec un minuteur pour chaque défi. Les scores des deux joueurs sont comptés. Fond lie-de-vin, cartes rose pâle et roue colorée, dans l'esprit d'un jeu de cartes à deux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -98,14 +98,54 @@ dialog .btn.alt{color:var(--cink);border-color:#c98aa0}
 @keyframes ding{50%{box-shadow:0 0 0 6px var(--gold),0 10px 0 -4px #1a0510}}
 @media(max-width:380px){.timer{flex-direction:column;align-items:stretch}.dial{align-self:center}}
 @media(prefers-reduced-motion:reduce){.wheelbox svg.w{transition:none}.card.ding{animation:none;box-shadow:0 0 0 6px var(--gold)}}
+.hbtns{display:flex;gap:8px}
+.pill{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-weight:700;font-size:14px;text-align:left}
+.pill i{width:10px;height:10px;border-radius:50%;background:#43d17a;flex:none}
+.pill.wait i{background:var(--gold);animation:pulse 1.2s ease-in-out infinite}
+.pill.lost i{background:#ff6b6b}
+.pill span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill em{font-style:normal;color:var(--mute);font-weight:600}
+@keyframes pulse{50%{opacity:.3}}
+.rev{display:grid;gap:8px}
+.rev p{margin:0;background:#fbe0e7;border-radius:12px;padding:10px 12px;font-weight:600}
+.rev p span{display:block;font-size:13px;color:#7a2a4a;font-weight:800}
+.ansbox{display:flex;gap:8px;flex:1 1 100%}
+.ansbox input{flex:1}
+.ansbox .btn{flex:0 0 auto}
+.wait{flex:1 1 100%;margin:0;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:10px}
+.wait:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);animation:pulse 1.2s ease-in-out infinite;flex:none}
+input.dark{background:var(--bg2);color:var(--ink);border-color:var(--line)}
+input.dark::placeholder{color:#c79aab}
+#net .sub{margin:0 0 4px;color:#6b3a50}
+#net .or{text-align:center;color:#7a2a4a;font-weight:800;margin:14px 0 2px}
+#net .row{display:flex;gap:8px}
+#net .row input{flex:1;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+#net .row .btn{flex:0 0 auto}
+#net .full{width:100%;margin-top:12px}
+#net .code{font:400 44px/1 "DM Serif Display",serif;letter-spacing:.12em;text-align:center;margin:10px 0 6px;user-select:all}
+#net .err{color:#b00d45;font-weight:700;margin:10px 0 0}
+#net .err:empty{display:none}
+#net .ok{color:#1d7a46;font-weight:700;margin:8px 0 0;text-align:center}
+#net .ok:empty{display:none}
+#net .status{display:flex;align-items:center;gap:10px;font-weight:700;margin:12px 0 0}
+#net .status:before{content:"";width:10px;height:10px;border-radius:50%;background:#d9a5b6;animation:pulse 1.2s ease-in-out infinite;flex:none}
+#net a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+#net .wa{background:#1f9e5a}
+#net .acts{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.pill.wait i,.wait:before,#net .status:before{animation:none}}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
     <h1>Nous deux</h1>
-    <button class="icon" id="openSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <div class="hbtns">
+      <button class="icon" id="openNet" aria-label="Jouer à distance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a9.5 9.5 0 0 1 14 0M8 15.5a5 5 0 0 1 8 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg></button>
+      <button class="icon" id="openSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    </div>
   </header>
+
+  <button class="pill hide" id="pill"><i></i><span id="pillTxt"></span><em>Gérer</em></button>
 
   <div class="score" id="score"></div>
 
@@ -125,6 +165,7 @@ dialog .btn.alt{color:var(--cink);border-color:#c98aa0}
       <div class="tag" id="qtag"></div>
       <div class="who" id="qwho"></div>
       <p class="q" id="qtext"></p>
+      <div class="rev hide" id="qrev"></div>
       <svg class="heart" viewBox="0 0 32 29"><path d="M16 29 2.7 15.6A8.3 8.3 0 0 1 16 4.4a8.3 8.3 0 0 1 13.3 11.2z"/></svg>
     </article>
     <div class="acts" id="qacts" style="margin-top:14px"></div>
@@ -169,15 +210,65 @@ dialog .btn.alt{color:var(--cink);border-color:#c98aa0}
 <dialog id="set">
   <h2>Réglages</h2>
   <form id="setForm">
-    <label for="n0">Premier joueur</label>
-    <input type="text" id="n0" maxlength="20" autocomplete="off">
-    <label for="n1">Second joueur</label>
-    <input type="text" id="n1" maxlength="20" autocomplete="off">
+    <div id="setNames">
+      <label for="n0">Premier joueur</label>
+      <input type="text" id="n0" maxlength="20" autocomplete="off">
+      <label for="n1">Second joueur</label>
+      <input type="text" id="n1" maxlength="20" autocomplete="off">
+    </div>
+    <p class="sub hide" id="setRemote">Partie à distance : chacun a choisi son prénom en se connectant.</p>
     <div class="acts">
-      <button class="btn" type="submit">Enregistrer</button>
+      <button class="btn" type="submit" id="setSave">Enregistrer</button>
       <button class="btn alt" type="button" id="reset">Remettre les scores à zéro</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="net">
+  <h2>Jouer à distance</h2>
+
+  <div id="nsIdle">
+    <p class="sub">Chacun sur son téléphone, où qu'il soit. Internet est nécessaire des deux côtés.</p>
+    <label for="myName">Votre prénom</label>
+    <input type="text" id="myName" maxlength="20" autocomplete="off">
+    <button class="btn full" id="nHost">Créer une partie</button>
+    <p class="or">ou</p>
+    <label for="joinCode">Code reçu de votre partenaire</label>
+    <div class="row">
+      <input type="text" id="joinCode" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123">
+      <button class="btn" id="nJoin">Rejoindre</button>
+    </div>
+  </div>
+
+  <div id="nsWait" class="hide">
+    <p class="sub">Donnez ce code à votre partenaire, ou envoyez-lui l'invitation.</p>
+    <p class="code" id="nCode"></p>
+    <div class="acts">
+      <button class="btn" id="nShare">Envoyer l'invitation</button>
+      <a class="btn wa" id="nWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="ok" id="nCopied"></p>
+    <p class="status" id="nWaitTxt">En attente de votre partenaire…</p>
+  </div>
+
+  <div id="nsConn" class="hide">
+    <p class="status" id="nConnTxt"></p>
+  </div>
+
+  <div id="nsOn" class="hide">
+    <p class="sub" id="nOnTxt"></p>
+  </div>
+
+  <div id="nsLost" class="hide">
+    <p class="sub" id="nLostTxt"></p>
+    <button class="btn full hide" id="nRetry">Reconnecter</button>
+  </div>
+
+  <p class="err" id="nErr" role="alert"></p>
+  <div class="acts">
+    <button class="btn alt" id="nLeave">Quitter la partie</button>
+    <button class="btn alt" id="nClose">Fermer</button>
+  </div>
 </dialog>
 
 <script>
@@ -199,145 +290,364 @@ drole:["Déclare ton amour à {B} avec l'accent de ton choix.","Dessine le portr
 romantique:["Raconte votre rencontre à {B} comme un conte de fées.","Propose une date et un lieu pour votre prochain rendez-vous : c'est noté.","Donne un baiser sur le front de {B}, puis sur sa main.","Fais une déclaration d'amour à {B} en trois phrases.","Choisis une chanson et invite {B} à danser dessus.","Promets une petite attention à {B} pour cette semaine, et dis laquelle."],
 coquin:["Donne trois baisers à {B}, aux endroits qu'il ou elle choisit.","Murmure à l'oreille de {B} ce que tu préfères chez lui ou chez elle.","Retire un accessoire ou un vêtement de ton choix.","Offre à {B} un massage des épaules de deux minutes, tout en lenteur.","Décris en une phrase ce que tu aimerais faire après ce jeu.","Embrasse {B} pendant dix secondes, sans les mains.","Laisse {B} te bander les yeux et devine où tombe son baiser."]};
 
-const KEY="nousdeux-v1";
-let S={names:["Alex","Sam"],scores:[3,2],turn:0,tab:"quiz",mode:"guess",moods:{tendre:true,drole:true,romantique:true,coquin:true},rot:0,custom:false};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S={...S,...s}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const DARE_FAR={
+tendre:["Envoie à {B} un message vocal de trente secondes sur ce qui te manque le plus chez lui ou chez elle.","Dis à {B} trois choses que tu admires chez lui ou chez elle.","Envoie à {B} la photo d'un objet qui te fait penser à vous deux, et explique pourquoi.","En appel vidéo, regardez-vous pendant une minute sans parler.","Écris à {B} un mot doux de trois lignes, à relire avant de dormir.","Raconte à {B} le moment de ta journée où tu as pensé à lui ou à elle."],
+drole:["Déclare ton amour à {B} avec l'accent de ton choix.","Imite {B} un lundi matin au réveil.","Chante un refrain d'amour en y glissant le prénom de {B}.","Envoie à {B} ton selfie le plus ridicule, pris maintenant.","Invente un nouveau surnom pour {B} et utilise-le jusqu'à la fin du jeu.","Présente la météo de ton cœur comme à la télévision, pendant trente secondes."],
+romantique:["Raconte votre rencontre à {B} comme un conte de fées.","Propose une date et un lieu pour vos prochaines retrouvailles : c'est noté.","Fais une déclaration d'amour à {B} en trois phrases.","Choisis une chanson pour {B} et envoie-la-lui avec un petit mot.","Décris à {B} la première chose que vous ferez en vous retrouvant.","Promets une petite attention à {B} pour cette semaine, et dis laquelle."],
+coquin:["Murmure en message vocal ce que tu préfères chez {B}.","Décris en une phrase ce que tu ferais si {B} était à côté de toi maintenant.","En vidéo, montre à {B} la tenue que tu portes et décris-la de ta voix la plus charmeuse.","Raconte à {B} ton souvenir le plus brûlant de vous deux, en trois phrases.","Dis à {B} où tu poseras ton premier baiser lors de vos retrouvailles.","En vidéo, lance à {B} ton regard le plus irrésistible pendant dix secondes."]};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const A=()=>S.names[S.turn],B=()=>S.names[1-S.turn];
-const on=()=>Object.keys(MOODS).filter(k=>S.moods[k]);
+const KEY="nousdeux-v1",NAMEKEY="nousdeux-me",PREFIX="nousdeux-";
+const ALLMOODS={tendre:true,drole:true,romantique:true,coquin:true};
+const fresh=()=>({names:["Alex","Sam"],scores:[0,0],turn:0,tab:"quiz",mode:"guess",moods:{...ALLMOODS},card:null,ans:[null,null],wheel:{rot:0,spin:0,k:null,dare:null},timer:{total:60,left:60,run:false,stamp:0},custom:false});
+
+/* ---------- état du jeu ---------- */
+let G=fresh();G.scores=[3,2];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){
+  for(const k of ["names","scores","turn","tab","mode","custom","card"])if(s[k]!==undefined&&s[k]!==null)G[k]=s[k];
+  if(s.moods)G.moods={...s.moods};
+  if(s.wheel&&typeof s.wheel.rot==="number")G.wheel.rot=s.wheel.rot;else if(typeof s.rot==="number")G.wheel.rot=s.rot;
+}}catch(e){}
+const save=()=>{if(R.on)return;try{localStorage.setItem(KEY,JSON.stringify({...G,ans:[null,null],timer:undefined}))}catch(e){}};
+
+const on=()=>Object.keys(MOODS).filter(k=>G.moods[k]);
 const decks={};
-const draw=(src,name,k)=>{const id=name+k;if(!decks[id]||!decks[id].length){decks[id]=src[k].slice().sort(()=>Math.random()-.5)}return decks[id].pop()};
-const fill=t=>t.replace(/\{B\}/g,B());
-let cur=null,spinning=false;
-
-function score(){
-  $("score").innerHTML=S.names.map((n,i)=>`<div class="pl${i===S.turn?" on":""}"><div><b>${esc(n)}</b><small>${i===S.turn?"à toi de jouer":"&nbsp;"}</small></div><span>${S.scores[i]}</span></div>`).join("");
-  $("sample").classList.toggle("hide",S.custom);
-}
-function moods(){
-  $("moods").innerHTML=Object.entries(MOODS).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${!!S.moods[k]}" style="--c:var(--${k})"><i></i>${v}</button>`).join("");
-}
-function newQ(){
-  const m=on(),k=m[Math.floor(Math.random()*m.length)];
-  cur={k,t:draw(S.mode==="guess"?GUESS:TALK,S.mode,k)};
-  showQ();
-}
-function showQ(){
-  const c=$("qcard");c.style.setProperty("--c",`var(--${cur.k})`);
-  $("qtag").innerHTML=`<i></i>${MOODS[cur.k]}`;
-  $("qtext").textContent=cur.t;
-  if(S.mode==="guess"){
-    $("qwho").innerHTML=`<b>${esc(A())}</b> répond en secret, <b>${esc(B())}</b> essaie de deviner.`;
-    $("qacts").innerHTML=`<button class="btn gold" id="qOk">${esc(B())} a deviné, +1</button><button class="btn alt" id="qNo">Raté</button><button class="btn alt" id="qSkip">Autre question</button>`;
-  }else{
-    $("qwho").innerHTML=`<b>${esc(A())}</b> commence, puis <b>${esc(B())}</b> répond à son tour.`;
-    $("qacts").innerHTML=`<button class="btn" id="qNext">Question suivante</button><button class="btn alt" id="qSkip">Autre question</button>`;
-  }
-}
-function next(){S.turn=1-S.turn;save();score();newQ()}
-
-function wheel(){
-  const m=on(),segs=[];while(segs.length<8)segs.push(...m);segs.length=8-(8%m.length);
-  const n=segs.length,a=360/n,R=96;
-  const pt=d=>{const r=(d-90)*Math.PI/180;return[(R*Math.cos(r)).toFixed(2),(R*Math.sin(r)).toFixed(2)]};
-  $("wsvg").innerHTML=`<circle r="99" fill="#f6c86b"/>`+segs.map((k,i)=>{
-    const[x1,y1]=pt(i*a),[x2,y2]=pt((i+1)*a),mid=i*a+a/2,dark=k==="coquin"||k==="romantique";
-    return`<path d="M0 0L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="var(--${k})" stroke="#2a0a18" stroke-width="1.5"/><text transform="rotate(${mid}) translate(0 -64) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="800" font-family="Nunito,sans-serif" fill="${dark?"#fff":"#2a0a18"}">${MOODS[k]}</text>`}).join("")+[...Array(n)].map((_,i)=>{const[x,y]=pt(i*a);return`<circle cx="${(x*1.0)}" cy="${y}" r="2.4" fill="#fff8"/>`}).join("");
-  $("wsvg").dataset.segs=segs.join(",");
-  $("wsvg").style.transition="none";$("wsvg").style.transform=`rotate(${S.rot}deg)`;
-  $("wsvg").getBoundingClientRect();$("wsvg").style.transition="";
-  $("wwho").innerHTML=`C'est au tour de <b>${esc(A())}</b> de faire tourner la roue.`;
-}
-function spin(){
-  if(spinning)return;stopT();spinning=true;$("spin").disabled=true;
-  $("dcard").classList.add("hide");$("dacts").classList.add("hide");
-  const segs=$("wsvg").dataset.segs.split(","),n=segs.length,a=360/n,i=Math.floor(Math.random()*n);
-  const jitter=(Math.random()-.5)*a*.6,target=-(i*a+a/2+jitter);
-  const base=S.rot-(((S.rot%360)+360)%360);
-  S.rot=base+360*5+((target%360)+360)%360;
-  $("wsvg").style.transform=`rotate(${S.rot}deg)`;
-  const k=segs[i];
-  const done=()=>{spinning=false;$("spin").disabled=false;
-    cur={k,t:draw(DARE,"dare",k)};
-    $("dcard").style.setProperty("--c",`var(--${k})`);
-    $("dtag").innerHTML=`<i></i>Défi ${MOODS[k].toLowerCase()} pour ${esc(A())}`;
-    $("dtext").textContent=fill(cur.t);
-    setT(dur(cur.t));
-    $("dcard").classList.remove("hide");$("dacts").classList.remove("hide");save()};
-  setTimeout(done,matchMedia("(prefers-reduced-motion:reduce)").matches?50:4300);
-}
+const draw=(src,name,k)=>{const id=name+k;if(!decks[id]||!decks[id].length)decks[id]=src[k].slice().sort(()=>Math.random()-.5);return decks[id].pop()};
+const segsOf=moods=>{const m=Object.keys(MOODS).filter(k=>moods[k]),s=[];while(s.length<8)s.push(...m);s.length=8-(8%m.length);return s};
 const NUM={une:1,un:1,deux:2,trois:3,cinq:5,dix:10,quinze:15,vingt:20,trente:30,quarante:40};
 const dur=t=>{const m=t.match(/(\d+|une?|deux|trois|cinq|dix|quinze|vingt|trente|quarante)\s+(seconde|minute)s?/i);
   if(!m)return 60;const n=+m[1]||NUM[m[1].toLowerCase()]||1;return/minute/i.test(m[2])?n*60:n};
-const C=276.46;
-let T={total:60,left:60,run:false,id:null,end:0},ac=null;
-const fmt=s=>{s=Math.ceil(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-function renderT(){
-  $("tnum").textContent=fmt(T.left);
-  $("tarc").style.strokeDashoffset=(C*(1-T.left/T.total)).toFixed(2);
-  $("tGo").textContent=T.run?"Pause":T.left<=0?"Encore":T.left<T.total?"Reprendre":"Lancer";
-  for(const b of $("tpre").children)b.setAttribute("aria-pressed",+b.dataset.s===T.total);
+
+function pickCard(){const m=on(),k=m[Math.floor(Math.random()*m.length)];G.card={k,t:draw(G.mode==="guess"?GUESS:TALK,G.mode,k),kind:G.mode};G.ans=[null,null]}
+function stopTimer(){G.timer={...G.timer,run:false,stamp:G.timer.stamp+1}}
+function setTimer(s){G.timer={total:s,left:s,run:false,stamp:G.timer.stamp+1}}
+
+/* Toutes les actions passent par ici : sur ce téléphone en solo, ou sur le téléphone hôte à distance */
+function reduce(a){
+  switch(a.type){
+  case"tab":G.tab=a.v==="wheel"?"wheel":"quiz";if(G.tab==="quiz")stopTimer();break;
+  case"mode":G.mode=a.v==="talk"?"talk":"guess";pickCard();break;
+  case"mood":{const k=a.v;if(!(k in MOODS))break;if(G.moods[k]&&on().length===1)break;G.moods[k]=!G.moods[k];if(!G.card||!G.moods[G.card.k])pickCard();break}
+  case"skip":pickCard();break;
+  case"answer":if(a.who===0||a.who===1)G.ans[a.who]=String(a.v||"").slice(0,200);break;
+  case"judge":if(a.ok)G.scores[1-G.turn]++;G.turn=1-G.turn;pickCard();break;
+  case"next":G.turn=1-G.turn;pickCard();break;
+  case"spin":{
+    if(R.on&&a.by!==G.turn)break;
+    const segs=segsOf(G.moods),n=segs.length,ang=360/n,i=Math.floor(Math.random()*n);
+    const target=-(i*ang+ang/2+(Math.random()-.5)*ang*.6),cur=G.wheel.rot;
+    const rot=cur-(((cur%360)+360)%360)+360*5+((target%360)+360)%360;
+    const k=segs[i],t=R.on?draw(DARE_FAR,"far",k):draw(DARE,"dare",k);
+    G.wheel={rot,spin:G.wheel.spin+1,k,dare:t.replace(/\{B\}/g,G.names[1-G.turn])};
+    setTimer(dur(t));break}
+  case"dare":if(!G.wheel.dare)break;if(a.ok)G.scores[G.turn]+=2;G.turn=1-G.turn;G.wheel={...G.wheel,k:null,dare:null};stopTimer();break;
+  case"tset":setTimer(Math.max(1,Math.min(600,+a.v||60)));break;
+  case"tgo":G.timer={...G.timer,left:Math.max(0,+a.left||G.timer.total),run:true,stamp:G.timer.stamp+1};break;
+  case"tpause":G.timer={...G.timer,left:Math.max(0,+a.left||0),run:false,stamp:G.timer.stamp+1};break;
+  case"treset":setTimer(G.timer.total);break;
+  case"reset":G.scores=[0,0];G.turn=0;pickCard();G.wheel={...G.wheel,k:null,dare:null};stopTimer();break;
+  case"names":if(!R.on){G.names=a.v;G.custom=true}break;
+  }
 }
-function stopT(){clearInterval(T.id);T.id=null;T.run=false}
-function setT(s){stopT();T.total=T.left=s;$("tdone").textContent="";$("dcard").classList.remove("ding");renderT()}
+function dispatch(a){
+  if(!R.on){reduce(a);save();render();return}
+  a.by=R.me;if(a.type==="answer")a.who=R.me;
+  if(R.role==="host"){reduce(a);render();broadcast()}
+  else if(R.conn&&R.conn.open)R.conn.send({t:"act",a});
+}
+
+/* ---------- affichage ---------- */
+const anim={spin:null,busy:false,segs:""};
+let qsig="";
+function render(){
+  const me=R.on?R.me:null;
+  $("score").innerHTML=G.names.map((n,i)=>{
+    const sub=i===G.turn?(me===null||me===i?"à toi de jouer":"à son tour"):(me===i?"toi":"&nbsp;");
+    return`<div class="pl${i===G.turn?" on":""}"><div><b>${esc(n)}</b><small>${sub}</small></div><span>${G.scores[i]}</span></div>`}).join("");
+  $("sample").classList.toggle("hide",G.custom||R.on);
+  $("tQuiz").setAttribute("aria-selected",G.tab==="quiz");$("tWheel").setAttribute("aria-selected",G.tab==="wheel");
+  $("quiz").classList.toggle("hide",G.tab!=="quiz");$("wheel").classList.toggle("hide",G.tab!=="wheel");
+  $("moods").innerHTML=Object.entries(MOODS).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${!!G.moods[k]}" style="--c:var(--${k})"><i></i>${v}</button>`).join("");
+  $("mGuess").setAttribute("aria-pressed",G.mode==="guess");$("mTalk").setAttribute("aria-pressed",G.mode==="talk");
+  renderQuiz();renderWheel();syncTimer();renderTimer();
+}
+function renderQuiz(){
+  const c=G.card;if(!c)return;
+  $("qcard").style.setProperty("--c",`var(--${c.k})`);
+  $("qtag").innerHTML=`<i></i>${MOODS[c.k]}`;
+  $("qtext").textContent=c.t;
+  const A=G.turn,B=1-A,nA=esc(G.names[A]),nB=esc(G.names[B]),me=R.on?R.me:null;
+  const a=G.ans[A],b=G.ans[B],both=a!==null&&b!==null;
+  const sig=JSON.stringify([R.on,me,c.t,c.kind,A,G.names,a!==null,b!==null,both?G.ans:0]);
+  if(sig===qsig)return;qsig=sig;
+  const rev=$("qrev");rev.classList.add("hide");rev.innerHTML="";
+  if(!R.on){
+    if(c.kind==="guess"){
+      $("qwho").innerHTML=`<b>${nA}</b> répond en secret, <b>${nB}</b> essaie de deviner.`;
+      $("qacts").innerHTML=`<button class="btn gold" data-a="ok">${nB} a deviné, +1</button><button class="btn alt" data-a="no">Raté</button><button class="btn alt" data-a="skip">Autre question</button>`;
+    }else{
+      $("qwho").innerHTML=`<b>${nA}</b> commence, puis <b>${nB}</b> répond à son tour.`;
+      $("qacts").innerHTML=`<button class="btn" data-a="next">Question suivante</button><button class="btn alt" data-a="skip">Autre question</button>`;
+    }
+    return;
+  }
+  const mine=G.ans[me],other=esc(G.names[1-me]);
+  const box=(ph)=>`<div class="ansbox"><input type="text" class="dark" id="qin" maxlength="200" autocomplete="off" placeholder="${ph}" aria-label="${ph}"><button class="btn" data-a="send">Envoyer</button></div>`;
+  if(c.kind==="guess"){
+    if(!both){
+      $("qwho").innerHTML=`<b>${nA}</b> écrit sa réponse en secret, <b>${nB}</b> écrit sa proposition.`;
+      let h=mine===null?box(me===A?"Ta réponse secrète":"Ce que "+nA.replace(/"/g,"")+" va répondre"):`<p class="wait">C'est noté. On attend ${other}…</p>`;
+      if(me===A)h+=`<button class="btn alt" data-a="skip">Autre question</button>`;
+      $("qacts").innerHTML=h;
+    }else{
+      $("qwho").innerHTML=`Les réponses sont dévoilées.`;
+      rev.innerHTML=`<p><span>Réponse de ${nA}</span>${esc(a||"(vide)")}</p><p><span>Proposition de ${nB}</span>${esc(b||"(vide)")}</p>`;rev.classList.remove("hide");
+      $("qacts").innerHTML=me===A?`<button class="btn gold" data-a="ok">${nB} a deviné, +1</button><button class="btn alt" data-a="no">Raté</button>`:`<p class="wait">${nA} décide si tu as deviné…</p>`;
+    }
+  }else{
+    if(!both){
+      $("qwho").innerHTML=`Chacun écrit sa réponse. Elles s'affichent quand vous avez répondu tous les deux.`;
+      $("qacts").innerHTML=(mine===null?box("Ta réponse"):`<p class="wait">C'est noté. On attend ${other}…</p>`)+`<button class="btn alt" data-a="skip">Autre question</button>`;
+    }else{
+      $("qwho").innerHTML=`Vos réponses :`;
+      rev.innerHTML=G.names.map((n,i)=>`<p><span>${esc(n)}</span>${esc(G.ans[i]||"(vide)")}</p>`).join("");rev.classList.remove("hide");
+      $("qacts").innerHTML=`<button class="btn" data-a="next">Question suivante</button>`;
+    }
+  }
+}
+function drawWheel(){
+  const segs=segsOf(G.moods),sig=segs.join(",");if(sig===anim.segs)return;anim.segs=sig;
+  const n=segs.length,a=360/n,Rr=96;
+  const pt=d=>{const r=(d-90)*Math.PI/180;return[(Rr*Math.cos(r)).toFixed(2),(Rr*Math.sin(r)).toFixed(2)]};
+  $("wsvg").innerHTML=`<circle r="99" fill="#f6c86b"/>`+segs.map((k,i)=>{
+    const[x1,y1]=pt(i*a),[x2,y2]=pt((i+1)*a),mid=i*a+a/2,dark=k==="coquin"||k==="romantique";
+    return`<path d="M0 0L${x1} ${y1}A${Rr} ${Rr} 0 0 1 ${x2} ${y2}Z" fill="var(--${k})" stroke="#2a0a18" stroke-width="1.5"/><text transform="rotate(${mid}) translate(0 -64) rotate(90)" text-anchor="middle" dominant-baseline="middle" font-size="9.5" font-weight="800" font-family="Nunito,sans-serif" fill="${dark?"#fff":"#2a0a18"}">${MOODS[k]}</text>`}).join("")
+    +[...Array(n)].map((_,i)=>{const[x,y]=pt(i*a);return`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff8"/>`}).join("");
+}
+function renderWheel(){
+  drawWheel();
+  const w=$("wsvg"),me=R.on?R.me:null;
+  if(anim.spin!==G.wheel.spin){
+    const first=anim.spin===null;anim.spin=G.wheel.spin;
+    if(first||G.tab!=="wheel"||matchMedia("(prefers-reduced-motion:reduce)").matches){
+      w.style.transition="none";w.style.transform=`rotate(${G.wheel.rot}deg)`;w.getBoundingClientRect();w.style.transition="";
+    }else{
+      anim.busy=true;w.style.transform=`rotate(${G.wheel.rot}deg)`;
+      const id=G.wheel.spin;setTimeout(()=>{if(anim.spin===id){anim.busy=false;renderWheel()}},4300);
+    }
+  }
+  const t=G.turn;
+  $("wwho").innerHTML=me===null||me===t?`C'est au tour de <b>${esc(G.names[t])}</b> de faire tourner la roue.`:`<b>${esc(G.names[t])}</b> fait tourner la roue.`;
+  $("spin").disabled=anim.busy||(me!==null&&me!==t);
+  const show=!anim.busy&&!!G.wheel.dare;
+  $("dcard").classList.toggle("hide",!show);$("dacts").classList.toggle("hide",!show);
+  if(show){
+    $("dcard").style.setProperty("--c",`var(--${G.wheel.k})`);
+    $("dtag").innerHTML=`<i></i>Défi ${MOODS[G.wheel.k].toLowerCase()} pour ${esc(G.names[t])}`;
+    $("dtext").textContent=G.wheel.dare;
+  }
+}
+
+/* ---------- minuteur ---------- */
+const C=276.46;
+const T={stamp:-1,end:0,id:null,done:false};
+let ac=null;
+const fmt=s=>{s=Math.ceil(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const tLeft=()=>G.timer.run?Math.max(0,(T.end-Date.now())/1000):G.timer.left;
+function syncTimer(){
+  if(T.stamp===G.timer.stamp)return;T.stamp=G.timer.stamp;
+  clearInterval(T.id);T.id=null;T.done=false;$("tdone").textContent="";$("dcard").classList.remove("ding");
+  if(G.timer.run){T.end=Date.now()+G.timer.left*1000;T.id=setInterval(tick,200)}
+}
+function renderTimer(){
+  const left=tLeft(),tot=G.timer.total;
+  $("tnum").textContent=fmt(left);
+  $("tarc").style.strokeDashoffset=(C*(1-left/tot)).toFixed(2);
+  $("tGo").textContent=G.timer.run&&!T.done?"Pause":(T.done||left<=0)?"Encore":left<tot?"Reprendre":"Lancer";
+  for(const b of $("tpre").children)b.setAttribute("aria-pressed",+b.dataset.s===tot);
+}
 function beep(){
-  try{if(!ac)return;[0,.28,.56].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i===2?1046:784;o.type="sine";
+  try{if(ac)[0,.28,.56].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i===2?1046:784;
     g.gain.setValueAtTime(.0001,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.35,ac.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.24);
     o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.26)})}catch(e){}
   try{navigator.vibrate&&navigator.vibrate([200,100,200,100,400])}catch(e){}
 }
 function tick(){
-  T.left=Math.max(0,(T.end-Date.now())/1000);
-  if(T.left<=0){stopT();renderT();$("tdone").textContent="Temps écoulé !";const c=$("dcard");c.classList.remove("ding");void c.offsetWidth;c.classList.add("ding");beep();return}
-  renderT();
+  if(G.timer.run&&!T.done&&tLeft()<=0){
+    T.done=true;clearInterval(T.id);T.id=null;$("tdone").textContent="Temps écoulé !";
+    const c=$("dcard");c.classList.remove("ding");void c.offsetWidth;c.classList.add("ding");beep();
+  }
+  renderTimer();
 }
+document.addEventListener("pointerdown",()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume().catch(()=>{})}catch(e){}},true);
+
+/* ---------- connexion à distance (pair à pair, PeerJS) ---------- */
+const R={on:false,role:null,me:null,peer:null,conn:null,code:"",status:"idle",partner:"",myName:"",ping:null,timer:null};
+let L=null;
+function loadPeer(){
+  if(window.Peer)return Promise.resolve();
+  return new Promise((ok,ko)=>{const s=document.createElement("script");s.src="vendor/peerjs.min.js";s.onload=ok;s.onerror=()=>ko(new Error("load"));document.head.appendChild(s)});
+}
+function genCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint32Array(6));let s="";for(const x of r)s+=A[x%A.length];return s}
+function myName(){
+  const n=($("myName").value.trim()||(G.custom?G.names[0]:"")||"Moi").slice(0,20);
+  try{localStorage.setItem(NAMEKEY,n)}catch(e){}return n;
+}
+function broadcast(){if(R.role==="host"&&R.conn&&R.conn.open)R.conn.send({t:"state",G})}
+function cleanup(){
+  clearInterval(R.ping);clearTimeout(R.timer);
+  try{R.conn&&R.conn.close()}catch(e){}try{R.peer&&R.peer.destroy()}catch(e){}
+  Object.assign(R,{role:null,me:null,peer:null,conn:null,code:"",status:"idle",partner:"",ping:null,timer:null});
+}
+function endRemote(msg){
+  const was=R.on;cleanup();
+  if(was){R.on=false;G=L||fresh();L=null;anim.spin=null;qsig="";T.stamp=-1}
+  $("nErr").textContent=msg||"";
+  render();netUI();
+  if(msg&&!$("net").open)$("net").showModal();
+}
+function startPing(){clearInterval(R.ping);R.ping=setInterval(()=>{try{R.conn&&R.conn.open&&R.conn.send({t:"ping"})}catch(e){}},10000)}
+function peerErrors(p){
+  p.on("error",e=>{
+    if(R.peer!==p)return;
+    const t=e&&e.type;
+    if(t==="unavailable-id"&&R.role==="host"&&!R.on){cleanup();host();return}
+    if(t==="peer-unavailable"){if(R.on){R.status="lost";netUI()}else endRemote("Code introuvable. Vérifiez le code et que votre partenaire a bien l'écran « En attente » ouvert.");return}
+    if(t==="network"||t==="server-error"||t==="socket-error"||t==="socket-closed"){if(R.on){R.status="lost";netUI();return}endRemote("Pas de connexion au serveur. Vérifiez internet puis réessayez.");return}
+    if(t==="browser-incompatible"){endRemote("Ce navigateur ne permet pas le jeu à distance. Essayez avec Chrome ou Safari à jour.");return}
+    if(!R.on)endRemote("La connexion a échoué. Réessayez.");
+  });
+  p.on("disconnected",()=>{if(R.peer===p&&!p.destroyed)setTimeout(()=>{try{if(R.peer===p&&!p.destroyed)p.reconnect()}catch(e){}},2000)});
+}
+function attach(c){
+  R.conn=c;
+  c.on("open",()=>{if(R.conn!==c)return;clearTimeout(R.timer);if(R.role==="guest")c.send({t:"hello",name:R.myName});startPing()});
+  c.on("data",m=>{if(R.conn===c)onMsg(m)});
+  c.on("close",()=>{if(R.conn===c)lost()});
+  c.on("error",()=>{if(R.conn===c)lost()});
+}
+function lost(){R.conn=null;if(!R.on){if(R.role==="host"){R.status="wait";netUI();return}endRemote("La connexion a échoué. Réessayez.");return}R.status="lost";netUI()}
+function onMsg(m){
+  if(!m||typeof m!=="object")return;
+  if(m.t==="hello"&&R.role==="host"){
+    const name=String(m.name||"Invité").slice(0,20);
+    if(!R.on){L=G;G=fresh();G.names=[R.myName,name];G.custom=true;pickCard();R.on=true;anim.spin=null;qsig="";T.stamp=-1}
+    else G.names[1]=name;
+    R.partner=name;R.status="on";broadcast();render();netUI();
+    if($("net").open&&!R.wasOn)$("net").close();R.wasOn=true;
+  }else if(m.t==="state"&&R.role==="guest"&&m.G){
+    if(!R.on){L=G;R.on=true;anim.spin=null;qsig="";T.stamp=-1;if($("net").open)$("net").close()}
+    G=m.G;R.partner=String(G.names[0]);R.status="on";render();netUI();
+  }else if(m.t==="act"&&R.role==="host"&&m.a&&typeof m.a.type==="string"){
+    const a=m.a;a.by=1;if(a.type==="answer")a.who=1;if(a.type==="names")return;
+    reduce(a);render();broadcast();
+  }else if(m.t==="busy"){endRemote("Cette partie a déjà deux joueurs.")}
+  else if(m.t==="bye"){endRemote(`${R.partner||"Votre partenaire"} a quitté la partie.`)}
+}
+async function host(){
+  $("nErr").textContent="";const name=myName();
+  try{await loadPeer()}catch(e){endRemote("Impossible de charger la connexion. Vérifiez internet.");return}
+  Object.assign(R,{role:"host",me:0,code:genCode(),status:"wait",myName:name,wasOn:false});
+  const p=new Peer(PREFIX+R.code.toLowerCase());R.peer=p;peerErrors(p);
+  p.on("connection",c=>{
+    if(R.peer!==p)return;
+    if(R.conn&&R.conn.open){c.on("open",()=>{c.send({t:"busy"});setTimeout(()=>c.close(),600)});return}
+    attach(c);
+  });
+  netUI();
+}
+async function join(code,again){
+  code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(code.length!==6){$("nErr").textContent="Le code doit avoir 6 caractères.";return}
+  $("nErr").textContent="";const name=again?R.myName:myName();
+  try{await loadPeer()}catch(e){endRemote("Impossible de charger la connexion. Vérifiez internet.");return}
+  try{R.peer&&R.peer.destroy()}catch(e){}
+  clearTimeout(R.timer);
+  Object.assign(R,{role:"guest",me:1,code,myName:name,status:again?"lost":"conn",conn:null});
+  const p=new Peer();R.peer=p;peerErrors(p);
+  const go=()=>{if(R.peer!==p)return;attach(p.connect(PREFIX+code.toLowerCase(),{reliable:true}))};
+  if(p.open)go();else p.once("open",go);
+  R.timer=setTimeout(()=>{if(R.peer===p&&!(R.conn&&R.conn.open)){if(R.on){R.status="lost";netUI()}else endRemote("Impossible de joindre cette partie. Vérifiez le code et la connexion internet des deux téléphones.")}},20000);
+  netUI();
+}
+function inviteText(){const url=location.origin+location.pathname+"#rejoindre-"+R.code;return{text:`${R.myName} t'invite à jouer à Nous deux. Code de la partie : ${R.code}`,url}}
+function netUI(){
+  const s=R.status,role=R.role;
+  $("nsIdle").classList.toggle("hide",s!=="idle");
+  $("nsWait").classList.toggle("hide",!(s==="wait"||(s==="lost"&&role==="host")));
+  $("nsConn").classList.toggle("hide",s!=="conn");
+  $("nsOn").classList.toggle("hide",s!=="on");
+  $("nsLost").classList.toggle("hide",s!=="lost");
+  $("nLeave").classList.toggle("hide",s==="idle");
+  $("nLeave").textContent=R.on?"Quitter la partie":"Annuler";
+  if(s==="idle"){if(!$("myName").value){let n="";try{n=localStorage.getItem(NAMEKEY)||""}catch(e){}$("myName").value=n||(G.custom?G.names[0]:"")}}
+  if(role==="host"){
+    $("nCode").textContent=R.code;
+    const{text,url}=inviteText();$("nWa").href="https://wa.me/?text="+encodeURIComponent(text+"\n"+url);
+    $("nWaitTxt").textContent=s==="lost"?`${R.partner} s'est déconnecté. La partie reprendra dès son retour.`:"En attente de votre partenaire…";
+  }
+  $("nConnTxt").textContent=`Connexion à la partie ${R.code}…`;
+  $("nOnTxt").innerHTML=`Vous jouez avec <b>${esc(R.partner)}</b>. Chacun joue sur son téléphone : les questions, la roue, le minuteur et les scores sont partagés.`;
+  $("nLostTxt").textContent=role==="guest"?"La connexion avec la partie est coupée. Vérifiez internet, puis touchez Reconnecter.":"";
+  $("nRetry").classList.toggle("hide",role!=="guest");
+  const pill=$("pill");pill.classList.toggle("hide",s==="idle");
+  pill.classList.toggle("wait",s==="wait"||s==="conn");pill.classList.toggle("lost",s==="lost");
+  $("pillTxt").textContent=s==="on"?`En ligne avec ${R.partner}`:s==="wait"?`Partie ${R.code} : en attente`:s==="conn"?"Connexion…":R.on?`Connexion perdue avec ${R.partner}`:"Connexion perdue";
+}
+
+/* ---------- événements ---------- */
+$("tQuiz").onclick=()=>dispatch({type:"tab",v:"quiz"});
+$("tWheel").onclick=()=>dispatch({type:"tab",v:"wheel"});
+$("moods").onclick=e=>{const b=e.target.closest(".chip");if(b)dispatch({type:"mood",v:b.dataset.k})};
+$("mGuess").onclick=()=>{if(G.mode!=="guess")dispatch({type:"mode",v:"guess"})};
+$("mTalk").onclick=()=>{if(G.mode!=="talk")dispatch({type:"mode",v:"talk"})};
+const sendAns=()=>{const i=$("qin");if(!i)return;const v=i.value.trim();if(!v){i.focus();return}dispatch({type:"answer",v})};
+$("qacts").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+  if(a==="ok")dispatch({type:"judge",ok:true});else if(a==="no")dispatch({type:"judge",ok:false});
+  else if(a==="next")dispatch({type:"next"});else if(a==="skip")dispatch({type:"skip"});else if(a==="send")sendAns()};
+$("qacts").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="qin"){e.preventDefault();sendAns()}});
+$("spin").onclick=()=>dispatch({type:"spin"});
+$("dOk").onclick=()=>dispatch({type:"dare",ok:true});
+$("dJoker").onclick=()=>dispatch({type:"dare",ok:false});
 $("tGo").onclick=()=>{
-  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume().catch(()=>{})}catch(e){ac=null}
-  if(T.run){T.left=Math.max(0,(T.end-Date.now())/1000);stopT();renderT();return}
-  if(T.left<=0){T.left=T.total;$("tdone").textContent="";$("dcard").classList.remove("ding")}
-  T.end=Date.now()+T.left*1000;T.run=true;T.id=setInterval(tick,200);renderT();
+  if(G.timer.run&&!T.done)dispatch({type:"tpause",left:tLeft()});
+  else{const l=tLeft();dispatch({type:"tgo",left:(T.done||l<=0)?G.timer.total:l})}
 };
-$("tReset").onclick=()=>setT(T.total);
-$("tpre").onclick=e=>{const b=e.target.closest("button");if(b)setT(+b.dataset.s)};
+$("tReset").onclick=()=>dispatch({type:"treset"});
+$("tpre").onclick=e=>{const b=e.target.closest("button");if(b)dispatch({type:"tset",v:+b.dataset.s})};
 
-function tab(t){
-  if(t!==S.tab||t==="quiz")stopT();
-  S.tab=t;save();
-  $("tQuiz").setAttribute("aria-selected",t==="quiz");$("tWheel").setAttribute("aria-selected",t==="wheel");
-  $("quiz").classList.toggle("hide",t!=="quiz");$("wheel").classList.toggle("hide",t!=="wheel");
-  if(t==="wheel")wheel();
-}
-
-$("tQuiz").onclick=()=>tab("quiz");
-$("tWheel").onclick=()=>tab("wheel");
-$("moods").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;
-  if(S.moods[k]&&on().length===1)return;S.moods[k]=!S.moods[k];save();moods();
-  if(cur&&!S.moods[cur.k]&&S.tab==="quiz")newQ();if(S.tab==="wheel"&&!spinning)wheel()};
-$("mGuess").onclick=()=>{S.mode="guess";$("mGuess").setAttribute("aria-pressed",true);$("mTalk").setAttribute("aria-pressed",false);save();newQ()};
-$("mTalk").onclick=()=>{S.mode="talk";$("mTalk").setAttribute("aria-pressed",true);$("mGuess").setAttribute("aria-pressed",false);save();newQ()};
-$("qacts").onclick=e=>{const id=e.target.id;
-  if(id==="qOk"){S.scores[1-S.turn]++;next()}
-  else if(id==="qNo"||id==="qNext")next();
-  else if(id==="qSkip")newQ()};
-$("spin").onclick=spin;
-$("dOk").onclick=()=>{stopT();S.scores[S.turn]+=2;S.turn=1-S.turn;save();score();$("dcard").classList.add("hide");$("dacts").classList.add("hide");wheel()};
-$("dJoker").onclick=()=>{stopT();S.turn=1-S.turn;save();score();$("dcard").classList.add("hide");$("dacts").classList.add("hide");wheel()};
-$("openSet").onclick=()=>{$("n0").value=S.names[0];$("n1").value=S.names[1];$("set").showModal()};
-$("setForm").onsubmit=e=>{e.preventDefault();
-  S.names=[$("n0").value.trim()||"Joueur 1",$("n1").value.trim()||"Joueur 2"];S.custom=true;save();$("set").close();score();
-  if(S.tab==="quiz")showQ();else wheel()};
-$("reset").onclick=()=>{S.scores=[0,0];S.turn=0;save();score();$("set").close();if(S.tab==="quiz")newQ();else wheel()};
+$("openSet").onclick=()=>{$("n0").value=G.names[0];$("n1").value=G.names[1];
+  $("setNames").classList.toggle("hide",R.on);$("setRemote").classList.toggle("hide",!R.on);$("setSave").classList.toggle("hide",R.on);$("set").showModal()};
+$("setForm").onsubmit=e=>{e.preventDefault();if(!R.on)dispatch({type:"names",v:[$("n0").value.trim().slice(0,20)||"Joueur 1",$("n1").value.trim().slice(0,20)||"Joueur 2"]});$("set").close()};
+$("reset").onclick=()=>{dispatch({type:"reset"});$("set").close()};
 $("set").addEventListener("click",e=>{if(e.target===$("set"))$("set").close()});
 
-function start(d){
-  if(d&&d.names)S={...S,...d};
-  $("mGuess").setAttribute("aria-pressed",S.mode==="guess");$("mTalk").setAttribute("aria-pressed",S.mode==="talk");
-  score();moods();newQ();tab(S.tab);
+$("openNet").onclick=()=>{netUI();$("net").showModal()};
+$("pill").onclick=()=>{netUI();$("net").showModal()};
+$("nHost").onclick=()=>host();
+$("nJoin").onclick=()=>join($("joinCode").value);
+$("joinCode").addEventListener("keydown",e=>{if(e.key==="Enter")join($("joinCode").value)});
+$("nRetry").onclick=()=>join(R.code,true);
+$("nLeave").onclick=()=>{try{R.conn&&R.conn.open&&R.conn.send({t:"bye"})}catch(e){}setTimeout(()=>endRemote(""),150);$("net").close()};
+$("nClose").onclick=()=>$("net").close();
+$("nShare").onclick=async()=>{
+  const{text,url}=inviteText();$("nCopied").textContent="";
+  try{if(navigator.share){await navigator.share({title:"Nous deux",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(text+"\n"+url);$("nCopied").textContent="Invitation copiée : collez-la dans un message."}catch(e){$("nCopied").textContent="Envoyez ce code à votre partenaire : "+R.code}
+};
+$("net").addEventListener("click",e=>{if(e.target===$("net"))$("net").close()});
+addEventListener("beforeunload",()=>{try{R.conn&&R.conn.open&&R.conn.send({t:"bye"})}catch(e){}});
+
+function checkInvite(){
+  const m=location.hash.match(/^#rejoindre-([A-Za-z0-9]{6})$/);if(!m)return;
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(R.on)return;
+  $("joinCode").value=m[1].toUpperCase();netUI();if(!$("net").open)$("net").showModal();$("myName").focus();
 }
-window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+addEventListener("hashchange",checkInvite);
+
+if(!G.card||!G.moods[G.card.k])pickCard();
+render();netUI();checkInvite();
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
