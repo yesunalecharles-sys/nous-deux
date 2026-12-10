@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nous deux">
 <title>Nous deux, le jeu</title>
-<meta name="claude:search" content="Jeu pour couple, sur un seul téléphone qu'on se passe ou à distance sur deux téléphones reliés par un code : un quiz pour deviner les réponses de l'autre ou se faire des confidences, et une roue des défis tendres, drôles, romantiques et coquins, avec un minuteur pour chaque défi. Les scores des deux joueurs sont comptés. Fond lie-de-vin, cartes rose pâle et roue colorée, dans l'esprit d'un jeu de cartes à deux.">
+<meta name="claude:search" content="Jeu pour couple, sur un seul téléphone qu'on se passe ou à distance sur deux téléphones reliés par un code : un quiz pour deviner les réponses de l'autre ou se faire des confidences, et une roue des défis tendres, drôles, romantiques et coquins, avec un minuteur pour chaque défi. Les scores des deux joueurs sont comptés. Fond lie-de-vin, cartes rose pâle et roue colorée, dans l'esprit d'un jeu de cartes à deux, avec une page d'accueil illustrée de cartes en éventail.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -133,12 +133,77 @@ input.dark::placeholder{color:#c79aab}
 #net .wa{background:#1f9e5a}
 #net .acts{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.pill.wait i,.wait:before,#net .status:before{animation:none}}
+.home{position:fixed;inset:0;z-index:20;overflow-y:auto;background:radial-gradient(120% 70% at 50% 0%,#6b1a3e 0,#3a0e22 45%,#1f0712 100%);color:var(--ink)}
+.home .in{min-height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.home .art{width:100%;max-width:400px;margin:0 auto;aspect-ratio:16/11}
+.home .art svg{width:100%;height:100%;overflow:visible}
+.home .fan g.c{transform-box:view-box;transform-origin:160px 250px;animation:fan .9s cubic-bezier(.2,.8,.2,1) both}
+.home .fan g.c:nth-child(2){animation-delay:.06s}.home .fan g.c:nth-child(3){animation-delay:.12s}.home .fan g.c:nth-child(4){animation-delay:.18s}
+@keyframes fan{from{transform:rotate(0deg) translateY(30px);opacity:0}}
+.home .spark{animation:float 4s ease-in-out infinite}
+.home .spark:nth-of-type(2n){animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-6px)}}
+.home h2{font:400 clamp(52px,15vw,76px)/.95 "DM Serif Display",Georgia,serif;margin:0;text-align:center;letter-spacing:-.02em}
+.home .lead{margin:0 auto;text-align:center;font-size:17px;color:#f6d3dc;max-width:34ch;text-wrap:balance}
+.home .moodrow{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:0;padding:0;list-style:none;font-weight:700;font-size:14px;color:#f6d3dc}
+.home .moodrow li{display:flex;align-items:center;gap:6px}
+.home .moodrow i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.home .names{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.home .names input{width:100%;font:inherit;font-size:16px;padding:13px 12px;border-radius:14px;border:1px solid #7a2f50;background:#ffffff12;color:var(--ink);text-align:center}
+.home .names input::placeholder{color:#d9a5b6}
+.home .names svg{width:22px;fill:var(--romantique)}
+.home .go{display:grid;gap:10px}
+.home .go .btn{min-height:56px;font-size:17px;border-radius:18px;flex:none}
+.home .go .btn.far{background:none;border:1px solid #8a3a5d;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px}
+.home .adult{margin:0;text-align:center;font-size:13px;color:#d9a5b6}
+.titlebtn{all:unset;cursor:pointer;border-radius:8px}
+.titlebtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-height:700px){.home .art{max-width:290px}}
+@media(prefers-reduced-motion:reduce){.home .fan g.c,.home .spark{animation:none}}
 </style>
 </head>
 <body>
+<section class="home" id="home" aria-label="Accueil">
+  <div class="in">
+    <div class="art">
+      <svg viewBox="0 0 320 220" aria-hidden="true">
+        <defs>
+          <path id="hh" d="M16 29 2.7 15.6A8.3 8.3 0 0 1 16 4.4a8.3 8.3 0 0 1 13.3 11.2z"/>
+          <g id="cd"><rect x="-46" y="-172" width="92" height="132" rx="12"/><rect x="-39" y="-165" width="78" height="118" rx="8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/></g>
+        </defs>
+        <ellipse cx="160" cy="214" rx="120" ry="7" fill="#000" opacity=".25"/>
+        <g class="fan">
+          <g class="c" style="transform:rotate(-36deg)"><g transform="translate(160 250)"><use href="#cd" fill="#ffb3c1"/><use href="#hh" transform="translate(-16 -120)" fill="#2a0a18" opacity=".55"/></g></g>
+          <g class="c" style="transform:rotate(-12deg)"><g transform="translate(160 250)"><use href="#cd" fill="#ffd166"/><use href="#hh" transform="translate(-16 -120)" fill="#2a0a18" opacity=".55"/></g></g>
+          <g class="c" style="transform:rotate(12deg)"><g transform="translate(160 250)"><use href="#cd" fill="#ff5a7a"/><use href="#hh" transform="translate(-16 -120)" fill="#fff" opacity=".9"/></g></g>
+          <g class="c" style="transform:rotate(36deg)"><g transform="translate(160 250)"><use href="#cd" fill="#c2188f"/><use href="#hh" transform="translate(-24 -128) scale(1.5)" fill="#fff"/><use href="#hh" transform="translate(12 -158) scale(.6)" fill="#f6c86b"/></g></g>
+        </g>
+        <g transform="translate(26 40) scale(.7)"><use class="spark" href="#hh" fill="#f6c86b"/></g>
+        <g transform="translate(262 18) scale(.5)"><use class="spark" href="#hh" fill="#ffb3c1"/></g>
+        <g transform="translate(282 92) scale(.4)"><use class="spark" href="#hh" fill="#f6c86b"/></g>
+        <g transform="translate(52 18) scale(.45)"><use class="spark" href="#hh" fill="#ff5a7a"/></g>
+      </svg>
+    </div>
+    <h2>Nous deux</h2>
+    <p class="lead">Le jeu pour se découvrir, se faire rire et se rapprocher : un quiz, une roue des défis et 360 cartes.</p>
+    <ul class="moodrow">
+      <li style="--c:var(--tendre)"><i></i>Tendre</li><li style="--c:var(--drole)"><i></i>Drôle</li><li style="--c:var(--romantique)"><i></i>Romantique</li><li style="--c:var(--coquin)"><i></i>Coquin</li>
+    </ul>
+    <div class="names" id="hNames">
+      <input type="text" id="h0" maxlength="20" autocomplete="off" placeholder="Ton prénom" aria-label="Premier prénom">
+      <svg viewBox="0 0 32 29" aria-hidden="true"><use href="#hh"/></svg>
+      <input type="text" id="h1" maxlength="20" autocomplete="off" placeholder="Son prénom" aria-label="Second prénom">
+    </div>
+    <div class="go">
+      <button class="btn" id="hPlay">Jouer sur ce téléphone</button>
+      <button class="btn far" id="hFar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a9.5 9.5 0 0 1 14 0M8 15.5a5 5 0 0 1 8 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg>Jouer à distance</button>
+    </div>
+    <p class="adult">Le mode coquin est réservé aux adultes. Le joker est toujours permis.</p>
+  </div>
+</section>
 <div class="app">
   <header>
-    <h1>Nous deux</h1>
+    <h1><button class="titlebtn" id="homeBtn" aria-label="Accueil">Nous deux</button></h1>
     <div class="hbtns">
       <button class="icon" id="openNet" aria-label="Jouer à distance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a9.5 9.5 0 0 1 14 0M8 15.5a5 5 0 0 1 8 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg></button>
       <button class="icon" id="openSet" aria-label="Réglages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
@@ -537,11 +602,11 @@ function onMsg(m){
     const name=String(m.name||"Invité").slice(0,20);
     if(!R.on){L=G;G=fresh();G.names=[R.myName,name];G.custom=true;pickCard();R.on=true;anim.spin=null;qsig="";T.stamp=-1}
     else G.names[1]=name;
-    R.partner=name;R.status="on";broadcast();render();netUI();
+    R.partner=name;R.status="on";broadcast();render();netUI();hideHome();
     if($("net").open&&!R.wasOn)$("net").close();R.wasOn=true;
   }else if(m.t==="state"&&R.role==="guest"&&m.G){
     if(!R.on){L=G;R.on=true;anim.spin=null;qsig="";T.stamp=-1;if($("net").open)$("net").close()}
-    G=m.G;R.partner=String(G.names[0]);R.status="on";render();netUI();
+    G=m.G;R.partner=String(G.names[0]);R.status="on";render();netUI();hideHome();
   }else if(m.t==="act"&&R.role==="host"&&m.a&&typeof m.a.type==="string"){
     const a=m.a;a.by=1;if(a.type==="answer")a.who=1;if(a.type==="names")return;
     reduce(a);render();broadcast();
@@ -650,8 +715,25 @@ function checkInvite(){
 }
 addEventListener("hashchange",checkInvite);
 
+/* ---------- page d'accueil ---------- */
+function showHome(){
+  $("hNames").classList.toggle("hide",R.on);
+  $("hPlay").textContent=R.on?"Retour à la partie":G.custom&&(G.scores[0]||G.scores[1])?"Reprendre la partie":"Jouer sur ce téléphone";
+  if(G.custom&&!R.on){$("h0").value=G.names[0];$("h1").value=G.names[1]}
+  $("home").classList.remove("hide");
+}
+const hideHome=()=>$("home").classList.add("hide");
+$("hPlay").onclick=()=>{
+  if(!R.on){const a=$("h0").value.trim().slice(0,20),b=$("h1").value.trim().slice(0,20);
+    if(a||b){const n=[a||G.names[0],b||G.names[1]];if(!G.custom||n[0]!==G.names[0]||n[1]!==G.names[1])dispatch({type:"names",v:n})}}
+  hideHome();
+};
+$("hFar").onclick=()=>{const a=$("h0").value.trim();if(a&&!$("myName").value)$("myName").value=a;netUI();$("net").showModal()};
+$("h1").addEventListener("keydown",e=>{if(e.key==="Enter")$("hPlay").click()});
+$("homeBtn").onclick=showHome;
+
 if(!G.card||!G.moods[G.card.k])pickCard();
-render();netUI();checkInvite();
+render();netUI();showHome();checkInvite();
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
